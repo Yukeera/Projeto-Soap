@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is XML-WS Runtime 4.0.3 git-revision#a57c222.--><xs:schema version="1.0" targetNamespace="http://planningpoker.com/" xmlns:tns="http://planningpoker.com/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="PlanningPokerFault" nillable="true" type="tns:faultInfo"/>
+  <xs:element name="consultarEstadoRodada" type="tns:consultarEstadoRodada"/>
+  <xs:element name="consultarEstadoRodadaResponse" type="tns:consultarEstadoRodadaResponse"/>
+  <xs:element name="criarSala" type="tns:criarSala"/>
+  <xs:element name="criarSalaResponse" type="tns:criarSalaResponse"/>
+  <xs:element name="entrarSala" type="tns:entrarSala"/>
+  <xs:element name="entrarSalaResponse" type="tns:entrarSalaResponse"/>
+  <xs:element name="iniciarRodada" type="tns:iniciarRodada"/>
+  <xs:element name="iniciarRodadaResponse" type="tns:iniciarRodadaResponse"/>
+  <xs:element name="revelarRodada" type="tns:revelarRodada"/>
+  <xs:element name="revelarRodadaResponse" type="tns:revelarRodadaResponse"/>
+  <xs:element name="votar" type="tns:votar"/>
+  <xs:element name="votarResponse" type="tns:votarResponse"/>
+  <xs:complexType name="revelarRodada">
+    <xs:sequence>
+      <xs:element name="idRodada" type="xs:string" minOccurs="0"/>
+      <xs:element name="idModerador" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="revelarRodadaResponse">
+    <xs:sequence>
+      <xs:element name="votos" type="tns:voto" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="voto">
+    <xs:sequence>
+      <xs:element name="nomeJogador" type="xs:string" minOccurs="0"/>
+      <xs:element name="carta" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="faultInfo">
+    <xs:sequence>
+      <xs:element name="codigo" type="xs:string" minOccurs="0"/>
+      <xs:element name="mensagem" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="criarSala">
+    <xs:sequence>
+      <xs:element name="nomeModerador" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="criarSalaResponse">
+    <xs:sequence>
+      <xs:element name="respostaCriarSala" type="tns:respostaCriarSala" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="respostaCriarSala">
+    <xs:sequence>
+      <xs:element name="idSala" type="xs:string" minOccurs="0"/>
+      <xs:element name="idModerador" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="votar">
+    <xs:sequence>
+      <xs:element name="idRodada" type="xs:string" minOccurs="0"/>
+      <xs:element name="idJogador" type="xs:string" minOccurs="0"/>
+      <xs:element name="carta" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="votarResponse">
+    <xs:sequence>
+      <xs:element name="confirmacao" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="entrarSala">
+    <xs:sequence>
+      <xs:element name="idSala" type="xs:string" minOccurs="0"/>
+      <xs:element name="nomeJogador" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="entrarSalaResponse">
+    <xs:sequence>
+      <xs:element name="idJogador" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="iniciarRodada">
+    <xs:sequence>
+      <xs:element name="idSala" type="xs:string" minOccurs="0"/>
+      <xs:element name="idModerador" type="xs:string" minOccurs="0"/>
+      <xs:element name="descricaoTarefa" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="iniciarRodadaResponse">
+    <xs:sequence>
+      <xs:element name="idRodada" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="consultarEstadoRodada">
+    <xs:sequence>
+      <xs:element name="idRodada" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="consultarEstadoRodadaResponse">
+    <xs:sequence>
+      <xs:element name="estado" type="tns:estadoRodada" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="estadoRodada">
+    <xs:sequence>
+      <xs:element name="idRodada" type="xs:string" minOccurs="0"/>
+      <xs:element name="descricaoTarefa" type="xs:string" minOccurs="0"/>
+      <xs:element name="totalJogadores" type="xs:int"/>
+      <xs:element name="totalVotos" type="xs:int"/>
+      <xs:element name="revelada" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

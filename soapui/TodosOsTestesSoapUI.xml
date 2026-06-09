@@ -1,0 +1,56 @@
+TestCase [Fluxo Completo] started at 2026-06-08 22:53:13.633
+Step 1 [criarSala] OK: took 16 ms
+Step 2 [idSala] OK: took 7 ms
+ -> Performed transfer [idSala]
+ -> Performed transfer [idSala]
+ -> Performed transfer [idSala]
+Step 3 [entrarSala (Bob)] OK: took 18 ms
+Step 4 [entrarSala (Carol)] OK: took 14 ms
+Step 5 [idModerador 1] OK: took 9 ms
+ -> Performed transfer [idJogador]
+ -> Performed transfer [idModerador]
+Step 6 [iniciarRodada] OK: took 26 ms
+Step 7 [idModerador/jogador] OK: took 29 ms
+ -> Performed transfer [idJogador]
+ -> Performed transfer [idJogador]
+ -> Performed transfer [idJogador]
+Step 8 [idRodada] OK: took 21 ms
+ -> Performed transfer [idRodada]
+ -> Performed transfer [idRodada]
+ -> Performed transfer [idRodada]
+ -> Performed transfer [idRodada]
+ -> Performed transfer [idRodada]
+Step 9 [votar (Alice)] OK: took 11 ms
+Step 10 [votar (Bob)] OK: took 14 ms
+TestCase [Fluxo Completo] finished with status [FINISHED], time taken = 198
+TestCase [Erro - Sala inexistente] started at 2026-06-08 22:53:13.852
+Step 1 [votar (Carol)] OK: took 14 ms
+Step 2 [consultarEstadoRodada] OK: took 9 ms
+TestCase [Erro - Sala inexistente] finished with status [FINISHED], time taken = 11
+TestCase [Erro - Carta Inválida] started at 2026-06-08 22:53:13.864
+Step 1 [revelarRodada] OK: took 10 ms
+Step 2 [entrarSala] OK: took 11 ms
+Step 3 [criarSala] OK: took 9 ms
+TestCase [Erro - Carta Inválida] finished with status [FINISHED], time taken = 60
+TestCase [Erro - Não é moderador] started at 2026-06-08 22:53:13.931
+Step 1 [idModerador] OK: took 10 ms
+ -> Performed transfer [idModerador]
+ -> Performed transfer [idModerador]
+Step 2 [idSala] OK: took 5 ms
+ -> Performed transfer [idSala]
+Step 3 [iniciarRodada] OK: took 7 ms
+Step 4 [idRodada] OK: took 6 ms
+ -> Performed transfer [idRodada]
+Step 5 [votar (Alice)] OK: took 23 ms
+Step 6 [criarSala] OK: took 13 ms
+Step 7 [idModerador] OK: took 7 ms
+ -> Performed transfer [idModerador]
+Step 8 [idSala] OK: took 13 ms
+ -> Performed transfer [idSala]
+ -> Performed transfer [idSala]
+Step 9 [entrarSala (bob)] OK: took 11 ms
+Step 10 [iniciarRodada] OK: took 17 ms
+Step 11 [Property Transfer] OK: took 2 ms
+ -> Performed transfer [idJogador]
+TestCase [Erro - Não é moderador] finished with status [FINISHED], time taken = 81
+Step 12 [revelarRodada] OK: took 18 ms
