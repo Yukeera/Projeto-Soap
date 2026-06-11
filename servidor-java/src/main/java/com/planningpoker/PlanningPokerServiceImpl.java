@@ -172,4 +172,31 @@ public class PlanningPokerServiceImpl implements PlanningPokerService {
     private String gerarIdCurto() {
         return UUID.randomUUID().toString().substring(0, 6).toUpperCase();
     }
+
+    // -------------------------------------------------------------------
+    // Acessos auxiliares utilizados pela camada WebSocket (nao expostos
+    // via SOAP, pois nao constam na SEI PlanningPokerService).
+    // -------------------------------------------------------------------
+
+    public Sala obterSala(String idSala) {
+        return salas.get(idSala);
+    }
+
+    public Rodada obterRodada(String idRodada) {
+        return rodadas.get(idRodada);
+    }
+
+    /**
+     * Remove um jogador de uma sala (usado quando uma conexao WebSocket cai).
+     * Se a sala ficar vazia, ela e descartada inteira.
+     */
+    public void removerJogador(String idSala, String idJogador) {
+        Sala sala = salas.get(idSala);
+        if (sala == null) return;
+        sala.getJogadores().remove(idJogador);
+        if (sala.totalJogadores() == 0) {
+            salas.remove(idSala);
+            System.out.printf("[sala] Sala %s descartada (vazia)%n", idSala);
+        }
+    }
 }
