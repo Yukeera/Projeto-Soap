@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planning Poker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- =========================================================
+     STATUS BAR (sempre visível)
+     ========================================================= -->
+<div id="statusBar" class="status-bar">
+    <span id="connStatus" class="conn-status">
+        <span class="dot dot-off"></span>
+        <span id="connStatusText">conectando...</span>
+    </span>
+    <span id="roomBadge" class="room-badge hidden">
+        sala <strong id="roomCode">—</strong>
+    </span>
+</div>
+
+<!-- =========================================================
+     TELA 1: BOAS-VINDAS
+     ========================================================= -->
+<section id="screenWelcome" class="screen active">
+    <div class="card welcome-card">
+        <header class="welcome-header">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                    <rect x="3" y="3" width="8" height="13" rx="2"/>
+                    <rect x="13" y="8" width="8" height="13" rx="2"/>
+                </svg>
+            </div>
+            <h1>Planning Poker</h1>
+            <p class="subtitle">Estime tarefas com seu time em tempo real</p>
+        </header>
+
+        <div class="tabs">
+            <button id="tabCreate" class="tab active">Criar sala</button>
+            <button id="tabJoin"   class="tab">Entrar em sala</button>
+        </div>
+
+        <form id="formCreate" class="form active">
+            <label class="field">
+                <span>Seu nome</span>
+                <input type="text" id="nomeCreate" placeholder="ex.: Alice" maxlength="40" required>
+            </label>
+            <button type="submit" class="btn-primary">Criar sala</button>
+            <p class="hint">Você será o moderador. Compartilhe o código da sala com o time.</p>
+        </form>
+
+        <form id="formJoin" class="form">
+            <label class="field">
+                <span>Código da sala</span>
+                <input type="text" id="codigoSala" placeholder="ex.: A3F8C2" maxlength="6" required style="text-transform:uppercase">
+            </label>
+            <label class="field">
+                <span>Seu nome</span>
+                <input type="text" id="nomeJoin" placeholder="ex.: Bob" maxlength="40" required>
+            </label>
+            <button type="submit" class="btn-primary">Entrar</button>
+        </form>
+    </div>
+</section>
+
+<!-- =========================================================
+     TELA 2: SALA (lobby + voting + reveal)
+     ========================================================= -->
+<section id="screenRoom" class="screen">
+    <div class="room-grid">
+
+        <!-- Coluna principal -->
+        <main class="room-main">
+
+            <!-- FASE LOBBY (sem rodada ativa) -->
+            <div id="phaseLobby" class="phase active">
+                <div class="card phase-card">
+                    <h2 class="phase-title">Aguardando rodada...</h2>
+                    <p class="phase-subtitle" id="lobbySubtitle">
+                        O moderador vai iniciar uma rodada com a descrição da tarefa.
+                    </p>
+
+                    <div id="moderatorTools" class="moderator-tools hidden">
+                        <label class="field">
+                            <span>Descrição da tarefa a estimar</span>
+                            <input type="text" id="descricaoTarefa"
+                                   placeholder="ex.: Implementar tela de login com OAuth"
+                                   maxlength="160">
+                        </label>
+                        <button id="btnIniciarRodada" class="btn-primary">Iniciar rodada</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FASE VOTING (rodada aberta, ainda sem reveal) -->
+            <div id="phaseVoting" class="phase">
+                <div class="card phase-card">
+                    <div class="task-header">
+                        <span class="task-label">Tarefa em estimativa</span>
+                        <h2 id="taskDescription" class="task-description">—</h2>
+                    </div>
+
+                    <div class="vote-progress">
+                        <span id="voteProgressText">0 de 0 votaram</span>
+                        <div class="progress-bar">
+                            <div id="voteProgressBar" class="progress-fill" style="width:0%"></div>
+                        </div>
+                    </div>
+
+                    <p class="cards-hint">Escolha sua carta:</p>
+                    <div class="cards-grid" id="cardsGrid">
+                        <!-- Cards renderizados via JS -->
+                    </div>
+
+                    <div id="moderatorRevealZone" class="reveal-zone hidden">
+                        <button id="btnRevelar" class="btn-primary">Revelar votos</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FASE REVEAL -->
+            <div id="phaseReveal" class="phase">
+                <div class="card phase-card">
+                    <div class="task-header">
+                        <span class="task-label">Tarefa estimada</span>
+                        <h2 id="revealedTask" class="task-description">—</h2>
+                    </div>
+
+                    <div class="reveal-cards" id="revealCards">
+                        <!-- Cards reveladas renderizadas via JS -->
+                    </div>
+
+                    <div id="moderatorNewRoundZone" class="reveal-zone hidden">
+                        <label class="field">
+                            <span>Próxima tarefa</span>
+                            <input type="text" id="proximaTarefa"
+                                   placeholder="ex.: Configurar pipeline de CI"
+                                   maxlength="160">
+                        </label>
+                        <button id="btnNovaRodada" class="btn-primary">Iniciar nova rodada</button>
+                    </div>
+
+                    <p id="waitingNewRound" class="phase-subtitle hidden">
+                        Aguardando o moderador iniciar a próxima rodada...
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar com jogadores -->
+        <aside class="room-sidebar">
+            <div class="card sidebar-card">
+                <h3 class="sidebar-title">Jogadores</h3>
+                <ul id="playerList" class="player-list">
+                    <!-- Renderizado via JS -->
+                </ul>
+            </div>
+
+            <div class="card sidebar-card events-card">
+                <h3 class="sidebar-title">Atividade ao vivo</h3>
+                <ul id="eventLog" class="event-log">
+                    <!-- Eventos via JS -->
+                </ul>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<!-- =========================================================
+     TOAST de erro
+     ========================================================= -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
